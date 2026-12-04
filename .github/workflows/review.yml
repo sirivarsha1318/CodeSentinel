@@ -1,0 +1,21 @@
+name: Static PR review
+on: [pull_request]
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Analyze added Python lines
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          git diff "$BASE" "$HEAD" -- '*.py' | python scripts/review_diff.py > review.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: static-review
+          path: review.json

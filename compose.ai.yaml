@@ -1,0 +1,5 @@
+services:
+  codesentinel:
+    environment:
+      CODESENTINEL_MODEL_URL: http://host.docker.internal:11434/v1
+      CODESENTINEL_MODEL: qwen2.5-coder:1.5b
